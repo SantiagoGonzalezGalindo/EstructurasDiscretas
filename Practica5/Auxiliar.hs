@@ -50,3 +50,37 @@ mitad numero
     | numero < 0 = error "El numero debe ser mayor o igual a 0"
     | numero == 0 || numero == 1 = 0
     | otherwise = masUno (mitad (numero - 2))
+
+{-
+    Funcion : ultimo
+    Descripcion: Recibe una lista y regresa su ultimo elemento. Si solo queda un elemento ese es el ultimo, y si no, se sigue buscando en el resto. Si la lista esta vacia marca error.
+    Uso: ultimo [1,2,3] = 3
+-}
+
+ultimo :: [a] -> a
+ultimo [] = error "La lista esta vacia"
+ultimo [elemento] = elemento
+ultimo (_:resto) = ultimo resto
+
+{-
+    Funcion : sinUltimo
+    Descripcion: Recibe una lista y regresa la misma lista pero sin su ultimo elemento. Cuando queda un solo elemento se quita, y antes de eso se van dejando los demas.
+    Uso: sinUltimo [1,2,3] = [1,2]
+-}
+
+sinUltimo :: [a] -> [a]
+sinUltimo [] = []
+sinUltimo [_] = []
+sinUltimo (primero:resto) = primero : sinUltimo resto
+
+{-
+    Funcion : suma
+    Descripcion: Recibe dos numeros y regresa su suma, con el segundo mayor o igual a 0. Si el segundo es 0 el resultado es el primero, y si no, se le quita 1 al segundo y se le suma 1 al resultado. Si el segundo es negativo marca error.
+    Uso: suma 3 4 = 7
+-}
+
+suma :: Int -> Int -> Int
+suma primero segundo
+    | segundo < 0 = error "El segundo numero debe ser mayor o igual a 0"
+    | segundo == 0 = primero
+    | otherwise = masUno (suma primero (segundo - 1))

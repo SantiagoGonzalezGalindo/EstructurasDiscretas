@@ -44,3 +44,42 @@ replica :: a -> Int -> [a]
 replica elemento veces
     | veces <= 0 = []
     | otherwise = elemento : replica elemento (veces - 1)
+
+{-
+    Funcion : recuperaElemento
+    Descripcion: Recibe una lista y un indice y regresa el elemento que esta en ese indice, contando desde 0. Si el indice es 0 es el primero, y si no, se busca en el resto con el indice menos 1. Si el indice es negativo o se acaba la lista, marca error.
+    Uso: recuperaElemento [2,4,6] 1 = 4
+-}
+
+recuperaElemento :: [a] -> Int -> a
+recuperaElemento [] _ = error "El indice esta fuera de la lista"
+recuperaElemento (primero:resto) indice
+    | indice < 0 = error "El indice esta fuera de la lista"
+    | indice == 0 = primero
+    | otherwise = recuperaElemento resto (indice - 1)
+
+{-
+    Funcion : rota
+    Descripcion: Recibe una lista y un numero de veces y pasa el primer elemento al final esas veces. Si las veces son negativas hace lo contrario: pasa el ultimo elemento al principio. Una lista vacia o rotar 0 veces deja la lista igual.
+    Uso: rota [1,2,3,4,5] 2 = [3,4,5,1,2] , rota [1,2,3,4,5] (-1) = [5,1,2,3,4]
+-}
+
+rota :: [a] -> Int -> [a]
+rota [] _ = []
+rota lista 0 = lista
+rota (primero:resto) veces
+    | veces > 0 = rota (agregaFinal resto primero) (veces - 1)
+    | otherwise = rota (ultimo (primero:resto) : sinUltimo (primero:resto)) (veces + 1)
+
+{-
+    Funcion : extranio
+    Descripcion: Recibe un numero positivo y regresa la lista de numeros por los que pasa hasta llegar a 1. Si es par se divide entre dos y si es impar se multiplica por tres y se le suma uno. Las cuentas se hacen con mitad, suma y masUno de Auxiliar, sin div, +, * ni even. Si el numero no es positivo marca error.
+    Uso: extranio 6 = [6,3,10,5,16,8,4,2,1]
+-}
+
+extranio :: Int -> [Int]
+extranio numero
+    | numero <= 0 = error "El numero debe ser positivo"
+    | numero == 1 = [1]
+    | esPar numero = numero : extranio (mitad numero)
+    | otherwise = numero : extranio (masUno (suma numero (suma numero numero)))
