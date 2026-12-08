@@ -33,6 +33,11 @@ R: Una funcion tiene recursion de cola cuando la llamada recursiva es lo ultimo 
 R: foldl si tiene recursion de cola, porque va guardando el resultado en un acumulador y su ultimo paso es llamarse con el resto de la lista. foldr no la tiene, porque primero tiene que resolver el resto de la lista y despues aplicar la funcion con el primer elemento, por lo que se van quedando operaciones pendientes. Aun asi, en Haskell foldl no siempre gasta menos memoria, porque el acumulador no se calcula hasta el final, para eso esta foldl', que si lo va calculando en cada paso. Por otro lado foldr sirve con listas infinitas, porque puede dejar de recorrer la lista cuando ya no necesita el resto.
 
 
+6. Captura del git log
+
+![Captura del git log](git-log.png)
+
+
 Fuentes de consulta / Referencias:
 
 Haskell Wiki. (s.f.). Foldr Foldl Foldl'. Recuperado el 4 de diciembre de 2026, de https://wiki.haskell.org/Foldr_Foldl_Foldl%27
