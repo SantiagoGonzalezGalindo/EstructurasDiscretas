@@ -125,6 +125,11 @@ R: foldl va guardando el resultado en un acumulador y su ultimo paso es llamarse
 R: foldr puede trabajar con listas infinitas y puede dejar de recorrer la lista cuando ya no necesita el resto, porque Haskell solo calcula lo que hace falta. Tambien respeta el orden de los elementos cuando se arma una lista nueva, por eso es la forma natural de hacer funciones como map. En cambio foldl siempre tiene que llegar al final de la lista antes de dar un resultado.
 
 
+8. Captura del git log
+
+![Captura del git log](git-log.png)
+
+
 Fuentes de consulta / Referencias:
 
 Cruz Gonzalez, I. J. (2026). lab-discretas: arbolesHaskell_6 [Repositorio de GitHub]. GitHub. Recuperado el 5 de diciembre de 2026, de https://github.com/1rv1nn/lab-discretas/tree/main/arbolesHaskell_6
