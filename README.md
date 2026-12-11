@@ -71,12 +71,10 @@ runhaskell practica5_test.hs
 │   └── README.md
 ├── Practica5/                      # listas por recursion
 │   ├── Auxiliar.hs
-│   ├── git-log.png
 │   ├── Practica5.hs
 │   └── README.md
 ├── Practica6/                      # arboles binarios
 │   ├── Auxiliar.hs
-│   ├── git-log.png
 │   ├── Practica6.hs
 │   └── README.md
 ├── LICENSE
@@ -92,7 +90,6 @@ runhaskell practica5_test.hs
 - `Practica5/` Funciones recursivas sobre listas, con sus pruebas unitarias.
 - `Practica6/` Funciones recursivas sobre arboles binarios, con diagramas en Mermaid y sus pruebas unitarias.
 - `Auxiliar.hs` En las practicas que lo tienen, guarda las funciones auxiliares y los tipos que necesitan.
-- `git-log.png` Captura del git log que se pide como evidencia de la practica.
 
 ## Autor
 
